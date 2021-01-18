@@ -12,11 +12,13 @@ This program allows you to find devices on your network or just find MAC address
 - Method : ```GET```
 - Endpoint : ```http://localhost:5000/arp_scan```
 - Params : 
--- ```target``` - Ip Address and Subnet Mask of the Target
+-- ```target``` - Ip Address or Ip Address with Subnet Mask
 
-## Example Request
+## Example Requests
 ```
 wget http://localhost:5000/arp_scan?target=10.0.2.1/24
+wget http://localhost:5000/arp_scan?target=10.0.2.3/32
+wget http://localhost:5000/arp_scan?target=10.0.2.5
 ```
 
 ## Example Response
@@ -25,17 +27,7 @@ wget http://localhost:5000/arp_scan?target=10.0.2.1/24
     {
         "ip_addr": "10.0.2.1",
         "mac_addr": "aa:bb:cc:dd:ee:ff"
+        "vendor": "PCS Systemtechnik GmbH"
     }
 ]
 ```
-
-## How to Run
-First of all, meet the requirements
-```
-pip install -r requirements.txt
-```
-Runserver
-```
-sudo python3 arp_scanner.py
-```
-- Note: Root user privileges required.
